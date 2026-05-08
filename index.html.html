@@ -1,0 +1,269 @@
+
+<h2 class="sr-only">Interactive weekly budget planner and spending tracker personalised for Shalini based on her bank statement.</h2>
+
+<div style="padding: 0.5rem 0 2rem;">
+
+<div style="margin-bottom: 1.5rem;">
+  <p style="font-size: 13px; color: var(--color-text-secondary); margin: 0 0 4px;">Personalised for you · drag to set your income</p>
+  <h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 500;">Weekly budget planner</h2>
+  <div style="display: flex; align-items: center; gap: 14px;">
+    <label style="font-size: 13px; color: var(--color-text-secondary); white-space: nowrap;">Weekly income</label>
+    <input type="range" min="300" max="900" value="550" step="10" id="incomeSlider" style="flex: 1;">
+    <span style="font-size: 20px; font-weight: 500; min-width: 60px;" id="incomeDisplay">$550</span>
+  </div>
+  <p style="font-size: 11px; color: var(--color-text-secondary); margin: 6px 0 0;">Based on your recent Civil Safety income. Adjust to match your actual pay.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 1.5rem;" id="summaryCards">
+</div>
+
+<div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+    <p style="font-size: 13px; font-weight: 500; margin: 0;">Weekly spending tracker</p>
+    <div style="display: flex; gap: 8px; align-items: center;">
+      <span style="font-size: 11px; color: var(--color-text-secondary);">Tap + to log a spend</span>
+      <button onclick="resetAll()" style="font-size: 11px; padding: 4px 10px;">Reset week</button>
+    </div>
+  </div>
+  <div id="categoryList"></div>
+</div>
+
+<div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
+  <p style="font-size: 13px; font-weight: 500; margin: 0 0 4px;">Savings projection</p>
+  <p style="font-size: 11px; color: var(--color-text-secondary); margin: 0 0 12px;">If you stick to this budget every week</p>
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; font-size: 11px; color: var(--color-text-secondary);">
+    <span style="display:flex;align-items:center;gap:3px;"><span style="width:8px;height:8px;border-radius:2px;background:#1d9e75;display:inline-block;"></span>Cumulative savings</span>
+    <span style="display:flex;align-items:center;gap:3px;"><span style="width:8px;height:8px;border-radius:2px;background:#5347b7;display:inline-block;"></span>Target ($1,500)</span>
+  </div>
+  <div style="position: relative; height: 180px;">
+    <canvas id="savingsChart" role="img" aria-label="Line chart showing cumulative savings growing over 12 weeks to reach the $1500 target.">Savings projection over 12 weeks toward a $1,500 target.</canvas>
+  </div>
+</div>
+
+<div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
+  <p style="font-size: 13px; font-weight: 500; margin: 0 0 14px;"><i class="ti ti-device-mobile" aria-hidden="true" style="margin-right: 6px; color: #534ab7;"></i>Best free apps for you (Australia)</p>
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+    <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+        <p style="font-size: 13px; font-weight: 500; margin: 0;">Up Bank</p>
+        <span style="font-size: 10px; padding: 2px 7px; background: var(--color-background-success); color: var(--color-text-success); border-radius: var(--border-radius-md);">Top pick</span>
+      </div>
+      <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Australian neobank. Auto-categorises every spend, lets you set "Savers" (savings pots), shows weekly/monthly summaries. Free. Replaces CommBank as your spending account.</p>
+    </div>
+    <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+        <p style="font-size: 13px; font-weight: 500; margin: 0;">Frollo</p>
+        <span style="font-size: 10px; padding: 2px 7px; background: var(--color-background-info); color: var(--color-text-info); border-radius: var(--border-radius-md);">Budgeting</span>
+      </div>
+      <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Connects to CommBank via Open Banking. Pulls all transactions, auto-categorises, and tracks budgets. Great if you want to keep CommBank but need visibility.</p>
+    </div>
+    <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+        <p style="font-size: 13px; font-weight: 500; margin: 0;">Pocketbook</p>
+        <span style="font-size: 10px; padding: 2px 7px; background: var(--color-background-info); color: var(--color-text-info); border-radius: var(--border-radius-md);">Tracking</span>
+      </div>
+      <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Australian app, syncs with CommBank, auto-detects subscriptions, sends weekly spending summaries. Simple and visual. Good starting point.</p>
+    </div>
+    <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px;">
+        <p style="font-size: 13px; font-weight: 500; margin: 0;">Splitwise</p>
+        <span style="font-size: 10px; padding: 2px 7px; background: var(--color-background-warning); color: var(--color-text-warning); border-radius: var(--border-radius-md);">Shared costs</span>
+      </div>
+      <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">You split a lot of bills and food with Manaswi, Akshay, Ganesh & others. Splitwise tracks who owes who so you stop doing ad-hoc transfers and losing track of money.</p>
+    </div>
+    <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+      <p style="font-size: 13px; font-weight: 500; margin: 0 0 6px;">CommBank spending limits</p>
+      <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">You already have CommBank — use it better. In the app: Settings → Card controls → Set merchant category limits. Block or limit "Food delivery" and "Ride-sharing" spend.</p>
+    </div>
+    <div style="border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 10px 12px;">
+      <p style="font-size: 13px; font-weight: 500; margin: 0 0 6px;">Google Sheets (free)</p>
+      <p style="font-size: 12px; color: var(--color-text-secondary); margin: 0;">Old school but powerful. Keep a shared sheet on your phone. Log every spend in under 5 seconds. After 2 weeks of doing this, your spending psychology changes entirely.</p>
+    </div>
+  </div>
+</div>
+
+<div style="background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem;">
+  <p style="font-size: 13px; font-weight: 500; margin: 0 0 12px;"><i class="ti ti-brain" aria-hidden="true" style="margin-right: 6px; color: #1d9e75;"></i>Psychological tricks that actually work</p>
+  <div style="display: flex; flex-direction: column; gap: 8px; font-size: 12px;">
+    <div style="display: flex; gap: 10px; padding: 8px 10px; background: var(--color-background-secondary); border-radius: var(--border-radius-md);">
+      <i class="ti ti-cash" aria-hidden="true" style="font-size: 16px; color: #1d9e75; margin-top: 1px; flex-shrink: 0;"></i>
+      <div><p style="font-weight: 500; margin: 0 0 2px;">The cash envelope method</p><p style="margin: 0; color: var(--color-text-secondary);">Withdraw $120 in cash at the start of the week. Split into envelopes: Groceries $50, Eating out $40, Misc $30. When the envelope is empty, you're done. Physical cash creates real spending friction that card tapping doesn't.</p></div>
+    </div>
+    <div style="display: flex; gap: 10px; padding: 8px 10px; background: var(--color-background-secondary); border-radius: var(--border-radius-md);">
+      <i class="ti ti-bell" aria-hidden="true" style="font-size: 16px; color: #534ab7; margin-top: 1px; flex-shrink: 0;"></i>
+      <div><p style="font-weight: 500; margin: 0 0 2px;">Sunday night check-in (5 minutes)</p><p style="margin: 0; color: var(--color-text-secondary);">Every Sunday night, open your CommBank app, review the week's spending in 5 minutes, and plan next week's grocery list. This single habit catches overspending before it compounds.</p></div>
+    </div>
+    <div style="display: flex; gap: 10px; padding: 8px 10px; background: var(--color-background-secondary); border-radius: var(--border-radius-md);">
+      <i class="ti ti-circle-check" aria-hidden="true" style="font-size: 16px; color: #1d9e75; margin-top: 1px; flex-shrink: 0;"></i>
+      <div><p style="font-weight: 500; margin: 0 0 2px;">Pay yourself first — automate it</p><p style="margin: 0; color: var(--color-text-secondary);">The same day Civil Safety pays you, auto-transfer $100 to xx4857 before you can spend it. You currently do this inconsistently — make it automatic so it never feels like a choice.</p></div>
+    </div>
+    <div style="display: flex; gap: 10px; padding: 8px 10px; background: var(--color-background-secondary); border-radius: var(--border-radius-md);">
+      <i class="ti ti-clock" aria-hidden="true" style="font-size: 16px; color: #ef9f27; margin-top: 1px; flex-shrink: 0;"></i>
+      <div><p style="font-weight: 500; margin: 0 0 2px;">The 48-hour rule for non-essentials</p><p style="margin: 0; color: var(--color-text-secondary);">Before buying anything over $30 (clothes, tech, activities), wait 48 hours. If you still want it, it was probably worth it. If you forget about it, you just saved that money. Your JB Hi-Fi and Shein purchases show classic impulse patterns.</p></div>
+    </div>
+    <div style="display: flex; gap: 10px; padding: 8px 10px; background: var(--color-background-secondary); border-radius: var(--border-radius-md);">
+      <i class="ti ti-chef-hat" aria-hidden="true" style="font-size: 16px; color: #d85a30; margin-top: 1px; flex-shrink: 0;"></i>
+      <div><p style="font-weight: 500; margin: 0 0 2px;">Meal plan on Saturday, shop on Sunday</p><p style="margin: 0; color: var(--color-text-secondary);">Write 5 dinner meals on Saturday, buy the ingredients Sunday. Having food already at home is the single most powerful DoorDash killer. When you're hungry at 7pm and there's food in the fridge, you won't order in.</p></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const FIXED = 275.50;
+const cats = [
+  { id: 'groceries', label: 'Groceries', icon: 'ti-shopping-cart', base: 50, color: '#1d9e75', tip: 'Cook 5 nights/week. $50 buys you a full week of food.' },
+  { id: 'eatout', label: 'Eating out / cafes', icon: 'ti-bowl', base: 30, color: '#1d9e75', tip: 'Max 2× per week. Skip $66 blowouts like Good Grace.' },
+  { id: 'delivery', label: 'Food delivery', icon: 'ti-bike', base: 20, color: '#ef9f27', tip: 'Max 2× per fortnight. Delete DoorDash off your home screen.' },
+  { id: 'transport', label: 'Transport (Translink)', icon: 'ti-train', base: 25, color: '#1d9e75', tip: 'Translink only. Uber as genuine emergency, not convenience.' },
+  { id: 'uber', label: 'Uber / DiDi', icon: 'ti-car', base: 10, color: '#ef9f27', tip: 'Hard cap $10/week. Plan ahead and use the bus.' },
+  { id: 'personal', label: 'Personal / shopping', icon: 'ti-shirt', base: 15, color: '#ef9f27', tip: '48-hour rule. No impulse buys. One item per week max.' },
+  { id: 'entertainment', label: 'Entertainment / social', icon: 'ti-friends', base: 15, color: '#1d9e75', tip: 'Budget fun is still fun. Free events exist on the Gold Coast.' },
+  { id: 'misc', label: 'Bills / misc', icon: 'ti-receipt', base: 15, color: '#888780', tip: 'Buffer for utilities top-ups and small unexpected costs.' },
+];
+
+let spent = {};
+cats.forEach(c => spent[c.id] = 0);
+
+let income = 550;
+let savingsChart = null;
+
+function getVariableTotal() { return cats.reduce((s, c) => s + c.base, 0); }
+function getSavings(inc) { return Math.max(0, inc - FIXED - getVariableTotal()); }
+
+function fmt(n) { return '$' + Math.round(n).toLocaleString(); }
+
+function renderSummary() {
+  const savings = getSavings(income);
+  const savingsPct = income > 0 ? Math.round(savings / income * 100) : 0;
+  document.getElementById('summaryCards').innerHTML = `
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;">
+      <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px;">Weekly income</p>
+      <p style="font-size:22px;font-weight:500;margin:0;">${fmt(income)}</p>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;">
+      <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px;">Fixed costs</p>
+      <p style="font-size:22px;font-weight:500;margin:0;color:#d85a30;">${fmt(FIXED)}</p>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:4px 0 0;">rent + phone + spotify + gym</p>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;">
+      <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px;">Variable budget</p>
+      <p style="font-size:22px;font-weight:500;margin:0;color:#ef9f27;">${fmt(getVariableTotal())}</p>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:4px 0 0;">food, transport, misc</p>
+    </div>
+    <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;">
+      <p style="font-size:12px;color:var(--color-text-secondary);margin:0 0 4px;">Target savings</p>
+      <p style="font-size:22px;font-weight:500;margin:0;color:${savings >= 100 ? '#1d9e75' : '#d85a30'};">${fmt(savings)}</p>
+      <p style="font-size:11px;color:var(--color-text-secondary);margin:4px 0 0;">${savingsPct}% of income · ${fmt(savings * 52 / 12)}/month</p>
+    </div>
+  `;
+}
+
+function renderCategories() {
+  document.getElementById('categoryList').innerHTML = cats.map(c => {
+    const s = spent[c.id];
+    const pct = Math.min(100, Math.round(s / c.base * 100));
+    const over = s > c.base;
+    const barColor = over ? '#d85a30' : pct >= 80 ? '#ef9f27' : c.color;
+    const remaining = c.base - s;
+    return `<div style="margin-bottom:12px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <i class="ti ${c.icon}" aria-hidden="true" style="font-size:15px;color:${barColor};"></i>
+          <span style="font-size:13px;font-weight:500;">${c.label}</span>
+          <span style="font-size:11px;color:var(--color-text-secondary);">budget ${fmt(c.base)}</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:12px;color:${over ? '#d85a30' : 'var(--color-text-secondary)'};">${over ? fmt(s - c.base) + ' over' : fmt(remaining) + ' left'}</span>
+          <button onclick="addSpend('${c.id}')" style="font-size:11px;padding:2px 10px;" aria-label="Log spend for ${c.label}">+ log</button>
+        </div>
+      </div>
+      <div style="height:6px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;">
+        <div style="height:100%;width:${pct}%;background:${barColor};border-radius:3px;transition:width 0.3s;"></div>
+      </div>
+      ${s > 0 ? `<p style="font-size:11px;color:var(--color-text-secondary);margin:3px 0 0;">Spent so far: ${fmt(s)}</p>` : `<p style="font-size:11px;color:var(--color-text-tertiary);margin:3px 0 0;">${c.tip}</p>`}
+    </div>`;
+  }).join('');
+}
+
+function addSpend(id) {
+  const amt = parseFloat(prompt('How much did you spend? ($)'));
+  if (!isNaN(amt) && amt > 0) {
+    spent[id] = Math.round((spent[id] + amt) * 100) / 100;
+    renderCategories();
+  }
+}
+
+function resetAll() {
+  cats.forEach(c => spent[c.id] = 0);
+  renderCategories();
+}
+
+function updateSavingsChart() {
+  const weeklySaving = getSavings(income);
+  const weeks = Array.from({length: 13}, (_, i) => i);
+  const cumulative = weeks.map(w => Math.round(w * weeklySaving));
+  const target = Array(13).fill(1500);
+  const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)';
+  const labelColor = isDark ? '#aaa' : '#666';
+  if (savingsChart) {
+    savingsChart.data.datasets[0].data = cumulative;
+    savingsChart.update();
+    return;
+  }
+  savingsChart = new Chart(document.getElementById('savingsChart'), {
+    type: 'line',
+    data: {
+      labels: weeks.map(w => w === 0 ? 'Now' : 'Wk ' + w),
+      datasets: [
+        {
+          label: 'Savings',
+          data: cumulative,
+          borderColor: '#1d9e75',
+          backgroundColor: 'rgba(29,158,117,0.08)',
+          fill: true,
+          tension: 0.3,
+          pointRadius: 2,
+          borderWidth: 2,
+          borderDash: [],
+        },
+        {
+          label: 'Target',
+          data: target,
+          borderColor: '#5347b7',
+          borderWidth: 1.5,
+          borderDash: [5, 4],
+          pointRadius: 0,
+          fill: false,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: { callbacks: { label: ctx => ' ' + fmt(ctx.parsed.y) } }
+      },
+      scales: {
+        x: { grid: { color: gridColor }, ticks: { color: labelColor, font: { size: 10 } }, border: { color: gridColor } },
+        y: { grid: { color: gridColor }, ticks: { color: labelColor, font: { size: 10 }, callback: v => '$' + v }, border: { color: gridColor }, min: 0 }
+      }
+    }
+  });
+}
+
+document.getElementById('incomeSlider').addEventListener('input', function() {
+  income = parseInt(this.value);
+  document.getElementById('incomeDisplay').textContent = fmt(income);
+  renderSummary();
+  updateSavingsChart();
+});
+
+renderSummary();
+renderCategories();
+setTimeout(updateSavingsChart, 100);
+</script>
